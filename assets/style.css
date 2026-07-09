@@ -1,0 +1,244 @@
+/* ============================================================
+   Identidad visual: "Libro de inventario"
+   Paleta: verde tinta (registro) + terracota (acento/edición)
+   Tipografía: serif editorial para títulos, sans para datos
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #f2f5f3;
+  --color-surface: #ffffff;
+  --color-ink: #1d2624;
+  --color-ink-muted: #5b6b66;
+  --color-border: #dde3e1;
+
+  --color-primary: #1f6f5c;
+  --color-primary-dark: #154f42;
+  --color-primary-soft: #e4efe9;
+
+  --color-accent: #c5712f;
+  --color-accent-soft: #f6e7da;
+
+  --color-danger: #a8412c;
+  --color-danger-soft: #f5e1dc;
+
+  --radius: 10px;
+  --shadow-card: 0 1px 2px rgba(29, 38, 36, 0.06), 0 4px 12px rgba(29, 38, 36, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Barra superior ---------- */
+.topbar {
+  background: var(--color-primary);
+  color: #fff;
+}
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.brand-mark {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.brand-tag {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.nav a {
+  color: rgba(255,255,255,0.88);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.nav a:hover { background: rgba(255,255,255,0.12); text-decoration: none; }
+.nav a.active { background: rgba(255,255,255,0.18); color: #fff; }
+
+/* ---------- Layout ---------- */
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.page-head h1 { font-size: 1.7rem; }
+.page-head p { margin: 4px 0 0; color: var(--color-ink-muted); font-size: 0.95rem; }
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-dark); text-decoration: none; }
+.btn-ghost { background: transparent; color: var(--color-ink); border-color: var(--color-border); }
+.btn-ghost:hover { background: var(--color-bg); text-decoration: none; }
+.btn-edit { background: var(--color-accent-soft); color: var(--color-accent); }
+.btn-edit:hover { background: var(--color-accent); color: #fff; text-decoration: none; }
+.btn-danger { background: var(--color-danger-soft); color: var(--color-danger); }
+.btn-danger:hover { background: var(--color-danger); color: #fff; text-decoration: none; }
+.btn-sm { padding: 6px 11px; font-size: 0.82rem; }
+
+/* ---------- Tabla (libro de inventario) ---------- */
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+table.ledger thead th {
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding: 14px 16px;
+  border-bottom: 2px solid var(--color-border);
+}
+table.ledger td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+table.ledger tbody tr:hover { background: var(--color-primary-soft); }
+table.ledger td.num { font-variant-numeric: tabular-nums; text-align: right; }
+table.ledger td.actions { text-align: right; white-space: nowrap; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.pill-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.pill-ok { background: var(--color-primary-soft); color: var(--color-primary-dark); }
+.pill-ok .pill-dot { background: var(--color-primary); }
+.pill-low { background: var(--color-accent-soft); color: var(--color-accent); }
+.pill-low .pill-dot { background: var(--color-accent); }
+.pill-out { background: var(--color-danger-soft); color: var(--color-danger); }
+.pill-out .pill-dot { background: var(--color-danger); }
+
+/* ---------- Formularios ---------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding: 28px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+.field input, .field textarea, .field select {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  background: #fff;
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 0 28px 28px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--color-ink-muted);
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+.alert-ok { background: var(--color-primary-soft); color: var(--color-primary-dark); }
+
+footer.site {
+  text-align: center;
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  padding: 28px 24px 40px;
+}
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; padding: 20px; }
+  .form-actions { padding: 0 20px 20px; }
+}

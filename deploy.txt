@@ -1,0 +1,2 @@
+link repositorio GitHub : https://github.com/aaaibd/proyecto-crud2
+link deploy Codespaces  : https://effective-space-parakeet-pxjxp6xx75jf7499-8080.app.github.dev/
